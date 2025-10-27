@@ -38,9 +38,11 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ],
+       "styles": [
+            "node_modules/bootstrap/dist/css/bootstrap.min.css",
+            "src/styles.scss"
+          ],
+
             "scripts": []
           },
           "configurations": {
@@ -105,5 +107,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "b500c9a1-d488-4190-b3ec-45f934ce0532"
   }
 }

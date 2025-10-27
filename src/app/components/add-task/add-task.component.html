@@ -1,0 +1,32 @@
+<!--<form class="d-flex gap-2">
+  <input type="text" class="form-control" placeholder="Add new task...">
+  <button type="submit" class="btn btn-success">Add</button>
+</form>
+-->
+<!--<form>
+  <input type="text" placeholder="Task Title" />
+  <textarea placeholder="Description (optional)"></textarea>
+  <button type="submit">Add Task</button>
+</form>-->
+<div *ngIf="showToast" id="toast" [class.success]="currentToast?.type==='success'" [class.error]="currentToast?.type==='error'">
+  {{ currentToast?.message }}
+</div>
+<form #taskForm="ngForm" (ngSubmit)="onSubmit()">
+  <input type="text" [(ngModel)]="title" name="title" [placeholder]="titleError ? '' : 'Enter title'"
+      [class.error-input]="titleError" (input)="titleError = false" required />
+
+  <textarea [(ngModel)]="description" name="description" rows="3" [placeholder]="descriptionError ? 'Enter description!' : 'Enter description (optional)'"
+    [class.error-input]="descriptionError" (input)="descriptionError = false" required ></textarea>
+  <input type="date" name="dueDate" [(ngModel)]="dueDate" placeholder="dateError ? 'Enter date!' : 'Due Date'" required 
+  [class.error-input]="dateError" (input)="dateError = false"/>
+    <div class="radio-input">
+    <label><input type="radio" id="hight" name="priority" [(ngModel)]="priority" value="high"> High</label>
+    <label><input type="radio" id="medium" name="priority" [(ngModel)]="priority" value="medium"> Medium</label>
+    <label><input type="radio" id="low" name="priority" [(ngModel)]="priority" value="low"> Low</label>
+    </div>
+
+  <button type="submit">Add Task</button>
+</form>
+
+
+

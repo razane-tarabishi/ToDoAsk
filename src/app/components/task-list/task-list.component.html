@@ -1,0 +1,101 @@
+  <!--<app-task-item></app-task-item>-->
+
+  <button class="theme-toggle-btn" (click)="toggleTheme()">
+  {{ darkMode ? 'Light Mode' : 'Dark Mode' }}
+  </button>
+   
+  <input type="text" placeholder="Search tasks..." [(ngModel)]="searchKeyword" class="search-input"/>
+
+  <div class="filter-buttons">
+  <button (click)="selectedFilter='all'" [class.active]="selectedFilter==='all'">All {{ totalTasks }}</button>
+  <button (click)="selectedFilter='completed'" [class.active]="selectedFilter==='completed'">Completed {{ completedTasks }}</button>
+  <button (click)="selectedFilter='pending'" [class.active]="selectedFilter==='pending'">Pending {{ pendingTasks }}</button>
+  </div>
+  
+<!--<button (click)="showArchived = !showArchived">
+  {{ showArchived ? 'Hide Archived Tasks' : 'Show Archived Tasks' }}
+</button>
+ <a href="/archived">show archived tasks</a>-->
+<button (click)="goToArchived()" class="archived">Go to Archived Tasks</button>
+
+
+
+<div class="bulk-actions">
+  <button (click)="completeSelected()">Complete Selected</button>
+  <button (click)="deleteSelected()">Delete Selected</button>
+  <button (click)="archiveCompleted()">Archive Completed</button>
+  <label>
+  <input type="checkbox" (change)="toggleAll($event)"> Select All
+</label>
+</div>
+
+
+
+  <div class="sort-buttons">
+  <button (click)="setSort('date')">
+    Sort by Date <span *ngIf="sortField==='date'" [class.active]="sortField==='date'">({{ sortDir }})</span>
+  </button>
+  <button (click)="setSort('priority')">
+    Sort by Priority <span *ngIf="sortField==='priority'" [class.active]="sortField==='priority'">({{ sortDir }})</span>
+  </button>
+  <button (click)="setSort('status')">
+    Sort by Status <span *ngIf="sortField==='status'" [class.active]="sortField==='status'">({{ sortDir }})</span>
+  </button>
+</div>
+
+  <div cdkDropList (cdkDropListDropped)="drop($event)">
+  <div *ngFor="let task of filteredTasks; let i = index" @fade>
+  <div class="task-list" cdkDrag [ngClass]="{'selected': task.selected}"><!-- else editMode *ngIf="editingIndex !== i;"-->
+   <input type="checkbox" [(ngModel)]="task.completed" [ngClass]="{'completede': task.completed}">
+   <!--<input type="checkbox" [(ngModel)]="task.selected">-->
+      <p [ngStyle]="{'color':'gray'}">{{ task.title }}</p>
+      <p [ngStyle]="{'color': '#555555','font-weight': 'bold','font-style': 'italic'}">{{ task.description }}</p>
+      <span *ngIf="isOverdue(task)" class="badge-overdue">Overdue</span>
+      <span *ngIf="!isOverdue(task)" class="badge-upcoming">Upcoming</span>
+      <span class="priority-label">{{ task.priority }}</span>
+      <div class="button">
+         <button (click)="task.selected = !task.selected"> {{ task.selected ? '✅' : '📦' }}</button>
+        <button (click)="onEdit(i)" class="edit-btn">Edit</button>
+        <button (click)="onDelete(i)" class="delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>   
+
+
+<div class="modal" [class.show]="showDeleteModal">
+  <div class="modal-content">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete this task?</p>
+    <div class="modal-actions">
+      <button (click)="confirmDelete()">Yes</button>
+      <button (click)="closeModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showToast" id="toast" [class.success]="currentToast?.type==='success'" [class.error]="currentToast?.type==='error'">
+  {{ currentToast?.message }}
+</div>
+
+<div class="modal" [class.show]="isModalOpen" [style.display]="isModalOpen ? 'flex' : 'none'">
+  <div class="modal-content">
+    <!--<span class="close" (click)="closeModalEdit()">&times;</span>-->
+    <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+       <h3>Edit Task</h3>
+      <input type="text" formControlName="title" placeholder="Title" />
+      <input type="text" formControlName="description" placeholder="Description" />
+      <input type="date" formControlName="dueDate" placeholder="Due Date" />
+      <div class="radio-input">
+      <label><input type="radio" formControlName="priority" value="high"> High</label>
+      <label><input type="radio" formControlName="priority" value="medium"> Medium</label>
+      <label><input type="radio" formControlName="priority" value="low"> Low</label>
+    </div>
+      <div class="button">
+        <button type="submit" [disabled]="editForm.invalid">Save</button>
+        <button type="button" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+

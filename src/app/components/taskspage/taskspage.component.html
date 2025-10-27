@@ -1,0 +1,6 @@
+<div class="container">
+  <h1>Task Tracker</h1>
+  <app-add-task (taskAdded)="taskList.addTask($event)" ></app-add-task>
+  <app-task-list #taskList ></app-task-list>
+</div>
+

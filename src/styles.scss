@@ -1,1 +1,306 @@
-/* You can add global styles to this file, and also import other style files */
+/*body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f5f5;
+  color: grey;
+}*/
+
+.theme-toggle-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+   cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #2c78eb;
+  color: white;
+  margin-bottom: 15px;
+  margin-top: 10px;
+}
+
+.theme-toggle-btn:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-2px);
+}
+
+/*.filter-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  margin-top: 15px;
+}
+
+.filter-buttons button {
+  padding: 6px 14px; 
+  border: none;
+  border-radius: 8px; 
+  cursor: pointer;
+  background-color: #e0e0e0; 
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-buttons button.active {
+  background-color: #2196f3; 
+  color: white; 
+}
+
+.filter-buttons button:hover { 
+  background-color: #bdbdbd; 
+}
+
+.task-list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: #fefefe;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s, color 0.3s;
+}*/
+
+.task-list:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-content {
+  flex: 1;
+  margin-right: 12px;
+}
+
+.button {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/*.input {
+  display: block;
+  margin: 6px 0;
+  padding: 6px;
+  width: 100%;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #2196f3;
+  outline: none;
+}
+
+.task-list input[type="checkbox"] {
+  margin-right: 12px;
+  transform: scale(1.2);
+  accent-color: #2196f3;
+  cursor: pointer;
+}*/
+
+
+/* Light Mode */
+/*body.light-mode {
+  background-color: #f0f0f0;
+  color: #333333;
+}
+
+.container.light-mode {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}*/
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.container.dark-mode {
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Task List 
+.task-list {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.light-mode .task-list {
+  background-color: #fafafa;
+  color: #333;
+}
+*/
+body.dark-mode .task-list {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+/*.task-list.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+
+
+button {
+  padding: 8px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+body.light-mode button {
+  background-color: #347ce7;
+  color: white;
+}
+*/
+body.dark-mode button {
+  background-color: #555555;
+  color: #ffffff;
+}
+/*
+button:hover {
+  opacity: 0.8;
+}
+
+input, textarea {
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #ccc;
+}
+*/
+body.light-mode input,
+body.light-mode textarea {
+  background-color: #ffffff;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+  background-color: #333333;
+  color: #ffffff;
+  border: 1px solid #555555;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #bbbbbb;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #333;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  background-color: #fafafa;
+}
+
+body.dark-mode input[type="checkbox"] {
+  border: 2px solid #ffffff;
+  background-color: #2a2a2a;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✔';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  font-size: 16px;
+  color: white;
+}
+
+/* Modal 
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px);
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  color: #333;
+}
+
+body.dark-mode .modal-content {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+*/
+
+
+/* Toast 
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  z-index: 100;
+  color: white;
+}
+
+#toast.success {
+  background-color: #4caf50;
+}
+
+#toast.error {
+  background-color: #e53935;
+}*/
+
+/* Filter Buttons 
+.filter-buttons button {
+  background-color: #444444;
+  color: #ffffff;
+}
+
+.filter-buttons button.active {
+  background-color: #666666;
+}
+*/
+body.dark-mode .sort-buttons button {
+  background: #21262d;
+  color: black;
+  border: 2px solid #30363d;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+

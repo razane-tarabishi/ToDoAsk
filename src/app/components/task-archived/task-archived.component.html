@@ -1,0 +1,40 @@
+<!--<div *ngIf="showArchived">
+  <h3>Archived Tasks</h3>
+  <div *ngIf="archivedTasks.length === 0">
+    <p>No archived tasks yet.</p>
+  </div>
+  <div *ngFor="let task of archivedTasks; let i = index">
+    <div class="task-list">
+      <p [ngStyle]="{'color':'gray'}">{{ task.title }}</p>
+      <p [ngStyle]="{'color': '#555555','font-weight': 'bold','font-style': 'italic'}">{{ task.description }}</p>
+      <span *ngIf="isOverdue(task)" class="badge-overdue">Overdue</span>
+      <span *ngIf="!isOverdue(task)" class="badge-upcoming">Upcoming</span>
+      <span class="priority-label">{{ task.priority }}</span>
+      <div class="button">
+      <button (click)="onDelete(i)" class="delete-btn">Delete</button>
+      <button (click)="onEdit(i)" class="edit-btn">Edit</button>
+      </div>
+    </div>
+  </div>
+</div>-->
+<div *ngIf="showToast" id="toast" [class.success]="currentToast?.type==='success'" [class.error]="currentToast?.type==='error'">
+  {{ currentToast?.message }}
+</div>
+
+<div *ngIf="showArchived">
+  <div *ngIf="archivedTasks.length === 0">
+    <h1>No archived tasks yet.</h1>
+  </div>
+  <!--<h3>Archived Tasks</h3>-->
+  <div *ngFor="let task of archivedTasks; let i = index">
+    <div class="task-list">
+      <p [ngStyle]="{'color':'gray'}">{{ task.title }}</p>
+      <p [ngStyle]="{'color': '#555555','font-weight': 'bold','font-style': 'italic'}">{{ task.description }}</p>
+      <span *ngIf="isOverdue(task)" class="badge-overdue">Overdue</span>
+      <span *ngIf="!isOverdue(task)" class="badge-upcoming">Upcoming</span>
+     <span class="priority-label">{{ task.priority }}</span>
+      <button class="restore-btn" (click)="restoreTask(task)">Restore</button>
+    </div>
+  </div>
+</div>
+<button (click)="goToTaskList()" class="back"><img src="./assets/back.png" alt="back"></button>
